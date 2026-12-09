@@ -1,0 +1,44 @@
+import json
+from pathlib import Path
+
+ARQUIVO = Path("gastos.json")
+
+def carregar_gastos():
+    if ARQUIVO.exists():
+        with open(ARQUIVO, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+def salvar_gastos(gastos):
+    with open(ARQUIVO, "w", encoding="utf-8") as f:
+        json.dump(gastos, f, ensure_ascii=False, indent=2)
+
+def adicionar_gasto(gastos):
+    descricao = input("Descrição: ")
+    valor = float(input("Valor: R$ "))
+    categoria = input("Categoria: ")
+    gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
+    salvar_gastos(gastos)
+    print("Gasto adicionado!")
+
+def listar_gastos(gastos):
+    # DESAFIO: percorra a lista e mostre cada gasto formatado
+    pass
+
+def main():
+    gastos = carregar_gastos()
+    while True:
+        print("\n1 - Adicionar gasto\n2 - Listar gastos\n0 - Sair")
+        opcao = input("Escolha: ")
+        if opcao == "1":
+            adicionar_gasto(gastos)
+        elif opcao == "2":
+            listar_gastos(gastos)
+        elif opcao == "0":
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    main()
+    
