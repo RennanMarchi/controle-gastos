@@ -1,2 +1,5 @@
 # Controle-gastos
-Controle de gastos em terminal 
+
+Programa para controle de gastos, executado e terminal.
+
+Em desenvolvimento...
