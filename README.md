@@ -1,5 +1,5 @@
 #Controle de gastos
 
-Programa para controle de gastos, executado e terminal.
+Programa para controle de gastos em Python.
 
 Em desenvolvimento...
