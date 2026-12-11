@@ -3,15 +3,18 @@ from pathlib import Path
 
 ARQUIVO = Path("gastos.json")
 
+
 def carregar_gastos():
     if ARQUIVO.exists():
         with open(ARQUIVO, "r", encoding="utf-8") as f:
             return json.load(f)
     return []
 
+
 def salvar_gastos(gastos):
     with open(ARQUIVO, "w", encoding="utf-8") as f:
         json.dump(gastos, f, ensure_ascii=False, indent=2)
+
 
 def adicionar_gasto(gastos):
     descricao = input("Descrição: ")
@@ -21,9 +24,15 @@ def adicionar_gasto(gastos):
     salvar_gastos(gastos)
     print("Gasto adicionado!")
 
+
 def listar_gastos(gastos):
-    # DESAFIO: percorra a lista e mostre cada gasto formatado
-    pass
+    if not gastos:
+        print("Nenhum gasto cadastrado.")
+        return
+
+    for numero, gasto in enumerate(gastos, start=1):
+        print(f"{numero}. {gasto['descricao']} - {gasto['categoria']} - R$ {gasto['valor']:.2f}")
+
 
 def main():
     gastos = carregar_gastos()
@@ -39,6 +48,6 @@ def main():
         else:
             print("Opção inválida.")
 
+
 if __name__ == "__main__":
     main()
-    
