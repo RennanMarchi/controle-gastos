@@ -34,15 +34,26 @@ def listar_gastos(gastos):
         print(f"{numero}. {gasto['descricao']} - {gasto['categoria']} - R$ {gasto['valor']:.2f}")
 
 
+def total_gastos(gastos):
+    if not gastos:
+        print("Nenhum gasto cadastrado.")
+        return
+
+    total = sum(gasto["valor"] for gasto in gastos)
+    print(f"Total gasto: R$ {total:.2f}")
+
+
 def main():
     gastos = carregar_gastos()
     while True:
-        print("\n1 - Adicionar gasto\n2 - Listar gastos\n0 - Sair")
+        print("\n1 - Adicionar gasto\n2 - Listar gastos\n3 - Ver total\n0 - Sair")
         opcao = input("Escolha: ")
         if opcao == "1":
             adicionar_gasto(gastos)
         elif opcao == "2":
             listar_gastos(gastos)
+        elif opcao == "3":
+            total_gastos(gastos)
         elif opcao == "0":
             break
         else:
