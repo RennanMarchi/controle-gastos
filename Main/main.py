@@ -43,10 +43,24 @@ def total_gastos(gastos):
     print(f"Total gasto: R$ {total:.2f}")
 
 
+def total_por_categoria(gastos):
+    if not gastos:
+        print("Nenhum gasto cadastrado.")
+        return
+
+    totais = {}
+    for gasto in gastos:
+        categoria = gasto["categoria"]
+        totais[categoria] = totais.get(categoria, 0) + gasto["valor"]
+
+    for categoria, total in totais.items():
+        print(f"{categoria}: R$ {total:.2f}")
+
+
 def main():
     gastos = carregar_gastos()
     while True:
-        print("\n1 - Adicionar gasto\n2 - Listar gastos\n3 - Ver total\n0 - Sair")
+        print("\n1 - Adicionar gasto\n2 - Listar gastos\n3 - Ver total\n4 - Total por categoria\n0 - Sair")
         opcao = input("Escolha: ")
         if opcao == "1":
             adicionar_gasto(gastos)
@@ -54,11 +68,12 @@ def main():
             listar_gastos(gastos)
         elif opcao == "3":
             total_gastos(gastos)
+        elif opcao == "4":
+            total_por_categoria(gastos)
         elif opcao == "0":
             break
         else:
             print("Opção inválida.")
-
 
 if __name__ == "__main__":
     main()
