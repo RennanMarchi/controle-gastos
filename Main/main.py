@@ -19,7 +19,7 @@ def salvar_gastos(gastos):
 def adicionar_gasto(gastos):
     descricao = input("Descrição: ")
     valor = float(input("Valor: R$ "))
-    categoria = input("Categoria: ")
+    categoria = input("Categoria: ").strip().title()
     gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
     salvar_gastos(gastos)
     print("Gasto adicionado!")
