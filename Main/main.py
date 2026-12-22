@@ -57,10 +57,31 @@ def total_por_categoria(gastos):
         print(f"{categoria}: R$ {total:.2f}")
 
 
+def remover_gasto(gastos):
+    if not gastos:
+        print("Nenhum gasto cadastrado.")
+        return
+
+    listar_gastos(gastos)
+
+    try:
+        numero = int(input("Número do gasto a remover: "))
+    except ValueError:
+        print("Digite um número válido.")
+        return
+
+    if 1 <= numero <= len(gastos):
+        removido = gastos.pop(numero - 1)
+        salvar_gastos(gastos)
+        print(f"Removido: {removido['descricao']}")
+    else:
+        print("Esse número não existe na lista.")
+
+
 def main():
     gastos = carregar_gastos()
     while True:
-        print("\n1 - Adicionar gasto\n2 - Listar gastos\n3 - Ver total\n4 - Total por categoria\n0 - Sair")
+        print("\n1 - Adicionar gasto\n2 - Listar gastos\n3 - Ver total\n4 - Total por categoria\n5 - Remover gasto\n0 - Sair")
         opcao = input("Escolha: ")
         if opcao == "1":
             adicionar_gasto(gastos)
@@ -70,6 +91,8 @@ def main():
             total_gastos(gastos)
         elif opcao == "4":
             total_por_categoria(gastos)
+        elif opcao == "5":
+            remover_gasto(gastos)
         elif opcao == "0":
             break
         else:
