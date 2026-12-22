@@ -17,9 +17,25 @@ def salvar_gastos(gastos):
 
 
 def adicionar_gasto(gastos):
-    descricao = input("Descrição: ")
-    valor = float(input("Valor: R$ "))
+    descricao = input("Descrição: ").strip()
+    if not descricao:
+        print("A descrição não pode ficar vazia.")
+        return
+
+    try:
+        valor = float(input("Valor: R$ ").replace(",", "."))
+    except ValueError:
+        print("Valor inválido. Use apenas números, por exemplo: 25.50")
+        return
+
+    if valor <= 0:
+        print("O valor precisa ser maior que zero.")
+        return
+
     categoria = input("Categoria: ").strip().title()
+    if not categoria:
+        categoria = "Outros"
+
     gastos.append({"descricao": descricao, "valor": valor, "categoria": categoria})
     salvar_gastos(gastos)
     print("Gasto adicionado!")
